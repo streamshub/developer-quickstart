@@ -39,6 +39,8 @@ error() {
 # Component configuration
 COMPONENT_LABEL=""
 GITHUB_REPO=""
+GITHUB_TAG_PREFIX=""
+TEST_OVERLAY="core"
 VERSION_REGEX=""
 COMPONENT_FILES=()
 
@@ -89,6 +91,17 @@ setup_streamshub_mcp() {
     )
 }
 
+setup_kroxylicious() {
+    COMPONENT_LABEL="Kroxylicious"
+    GITHUB_REPO="kroxylicious/kroxylicious"
+    GITHUB_TAG_PREFIX="v"
+    TEST_OVERLAY="kroxylicious"
+    VERSION_REGEX='kroxylicious/kroxylicious/releases/download/v\K[0-9]+\.[0-9]+\.[0-9]+'
+    COMPONENT_FILES=(
+        "${SCRIPT_DIR}/components/kroxylicious/base/kustomization.yaml"
+    )
+}
+
 usage() {
     cat <<EOF
 Usage: $(basename "$0") [OPTIONS] <component> <new-version>
@@ -101,6 +114,7 @@ Components:
   streamshub-console   StreamsHub Console Operator
   prometheus-operator  Prometheus Operator (metrics overlay)
   streamshub-mcp       StreamsHub MCP Server (mcp overlay)
+  kroxylicious         Kroxylicious Operator (kroxylicious overlay)
 
 Arguments:
   component      The component to update
@@ -122,6 +136,7 @@ Examples:
   $(basename "$0") streamshub-console 0.12.0   # Update StreamsHub Console
   $(basename "$0") prometheus-operator 0.90.0  # Update Prometheus Operator
   $(basename "$0") streamshub-mcp 0.2.0       # Update StreamsHub MCP Server
+  $(basename "$0") --list kroxylicious        # List Kroxylicious releases
 EOF
     exit 0
 }
@@ -145,9 +160,12 @@ setup_component() {
         streamshub-mcp)
             setup_streamshub_mcp
             ;;
+        kroxylicious)
+            setup_kroxylicious
+            ;;
         *)
             error "Unknown component: ${component}"
-            error "Valid components: strimzi, apicurio-registry, streamshub-console, prometheus-operator, streamshub-mcp"
+            error "Valid components: strimzi, apicurio-registry, streamshub-console, prometheus-operator, streamshub-mcp, kroxylicious"
             exit 1
             ;;
     esac
@@ -227,7 +245,7 @@ list_releases() {
     fi
     echo ""
     while IFS= read -r version; do
-        if [[ "$version" == "$current_version" ]]; then
+        if [[ "$version" == "${GITHUB_TAG_PREFIX}${current_version}" ]]; then
             echo "  ${version}  (current)"
         else
             echo "  ${version}"
@@ -240,7 +258,7 @@ list_releases() {
 # Check if release exists on GitHub
 check_release_exists() {
     local version="$1"
-    local release_url="https://github.com/${GITHUB_REPO}/releases/tag/${version}"
+    local release_url="https://github.com/${GITHUB_REPO}/releases/tag/${GITHUB_TAG_PREFIX}${version}"
 
     info "Checking if ${COMPONENT_LABEL} release ${version} exists..."
 
@@ -415,7 +433,7 @@ main() {
         echo ""
         info "Next steps:"
         echo "  1. Review the changes: git diff"
-        echo "  2. Test the deployment: kubectl kustomize overlays/core/base/ && kubectl kustomize overlays/core/stack/"
+        echo "  2. Test the deployment: kubectl kustomize overlays/${TEST_OVERLAY}/base/ && kubectl kustomize overlays/${TEST_OVERLAY}/stack/"
         echo "  3. Commit the changes: git add -A && git commit -m 'Update ${COMPONENT_LABEL} to ${new_version}'"
     fi
 }
