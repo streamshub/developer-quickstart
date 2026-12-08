@@ -81,10 +81,12 @@ setup_prometheus_operator() {
     )
 }
 
-setup_streamshub_mcp() {
-    COMPONENT_LABEL="StreamsHub MCP"
-    GITHUB_REPO="streamshub/streamshub-mcp"
-    VERSION_REGEX='[0-9]+\.[0-9]+\.[0-9]+'
+setup_strimzi_mcp() {
+    COMPONENT_LABEL="Strimzi MCP"
+    GITHUB_REPO="strimzi/mcp"
+    GITHUB_TAG_PREFIX="v"
+    TEST_OVERLAY="mcp"
+    VERSION_REGEX='\?ref=v\K[0-9]+\.[0-9]+\.[0-9]+'
     COMPONENT_FILES=(
         "${SCRIPT_DIR}/components/mcp/stack/strimzi-mcp/kustomization.yaml"
         "${SCRIPT_DIR}/components/mcp/stack/kafka-access/kustomization.yaml"
@@ -113,7 +115,7 @@ Components:
   apicurio-registry    Apicurio Registry Operator
   streamshub-console   StreamsHub Console Operator
   prometheus-operator  Prometheus Operator (metrics overlay)
-  streamshub-mcp       StreamsHub MCP Server (mcp overlay)
+  strimzi-mcp          Strimzi MCP server (mcp and mcp-metrics overlays)
   kroxylicious         Kroxylicious Operator (kroxylicious overlay)
 
 Arguments:
@@ -135,7 +137,7 @@ Examples:
   $(basename "$0") apicurio-registry 3.1.8     # Update Apicurio Registry
   $(basename "$0") streamshub-console 0.12.0   # Update StreamsHub Console
   $(basename "$0") prometheus-operator 0.90.0  # Update Prometheus Operator
-  $(basename "$0") streamshub-mcp 0.2.0       # Update StreamsHub MCP Server
+  $(basename "$0") strimzi-mcp 0.3.0          # Update Strimzi MCP server
   $(basename "$0") --list kroxylicious        # List Kroxylicious releases
 EOF
     exit 0
@@ -157,15 +159,15 @@ setup_component() {
         prometheus-operator)
             setup_prometheus_operator
             ;;
-        streamshub-mcp)
-            setup_streamshub_mcp
+        strimzi-mcp)
+            setup_strimzi_mcp
             ;;
         kroxylicious)
             setup_kroxylicious
             ;;
         *)
             error "Unknown component: ${component}"
-            error "Valid components: strimzi, apicurio-registry, streamshub-console, prometheus-operator, streamshub-mcp, kroxylicious"
+            error "Valid components: strimzi, apicurio-registry, streamshub-console, prometheus-operator, strimzi-mcp, kroxylicious"
             exit 1
             ;;
     esac

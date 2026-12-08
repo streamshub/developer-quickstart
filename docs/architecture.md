@@ -92,6 +92,6 @@ Use the `update-version.sh` script to manage operator versions:
 ./update-version.sh strimzi 0.52.0
 ```
 
-Supported components: `strimzi`, `apicurio-registry`, `streamshub-console`, `prometheus-operator`, `streamshub-mcp`, `kroxylicious`.
+Supported components: `strimzi`, `apicurio-registry`, `streamshub-console`, `prometheus-operator`, `strimzi-mcp`, `kroxylicious`.
 
 The script updates the remote resource URLs in the relevant `kustomization.yaml` files to point to the new version's release artifacts. For Kroxylicious, pass `X.Y.Z` without the `v` shown in GitHub tags. The script updates both the release tag and the operator install filename. `--check` verifies that the release exists. Render `overlays/kroxylicious/base/` and `overlays/kroxylicious/stack/` to validate the new pin.

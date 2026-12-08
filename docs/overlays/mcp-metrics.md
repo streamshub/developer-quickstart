@@ -5,10 +5,12 @@ cpu_total = '3 CPU cores'
 memory_total = '5.5 GiB'
 +++
 
-The MCP + Metrics overlay combines the core stack with both Prometheus monitoring and the StreamsHub MCP server. 
+The MCP + Metrics overlay combines the core stack with both Prometheus monitoring and the [Strimzi MCP server](https://github.com/strimzi/mcp).
 The MCP server is configured to use Prometheus as its centralized metrics provider.
 
 ## Quick-Start Install
+
+If upgrading an existing install, see the [MCP namespace migration note](mcp.md#quick-start-install).
 
 ```shell
 curl -sL https://raw.githubusercontent.com/streamshub/developer-quickstart/main/install.sh | OVERLAY=mcp-metrics bash
@@ -48,7 +50,7 @@ On top of the components provided by the core overlay, the MCP + Metrics overlay
 | Prometheus instance    | `monitoring`     | Collects and stores metrics (400Mi memory, 1 replica)    |
 | PodMonitors            | `monitoring`     | Scrape targets for Kafka brokers and Strimzi operators   |
 | ServiceMonitor         | `monitoring`     | Scrape target for StreamsHub Console operator            |
-| StreamsHub MCP server  | `streamshub-mcp` | MCP server configured with Prometheus metrics provider   |
+| Strimzi MCP server     | `mcp`            | MCP server configured with Prometheus metrics provider   |
 | MCP PodMonitor         | `monitoring`     | Scrape target for MCP server metrics                     |
 | Sensitive Role         | `kafka`          | Grants access to TLS certificates and pod metrics        |
 
@@ -65,13 +67,7 @@ This includes the resources for the [core](core.md) stack plus the additional co
 
 ## Accessing the MCP Server
 
-Port-forward to the MCP server:
-
-```shell
-kubectl port-forward -n streamshub-mcp svc/streamshub-strimzi-mcp 8085:8080
-```
-
-The MCP endpoint is available at `http://localhost:8085/mcp`.
+Follow the [MCP overlay instructions](mcp.md#accessing-the-mcp-server) to find the Strimzi MCP deployment and port-forward to it.
 
 ## Accessing Prometheus
 
@@ -88,7 +84,7 @@ Open [http://localhost:9090](http://localhost:9090) and navigate to **Status > T
 Confirm all components are running:
 
 ```shell
-kubectl get deployment -n streamshub-mcp streamshub-strimzi-mcp
+kubectl get deployments -n mcp
 kubectl get prometheus -n monitoring
 kubectl get podmonitor -n monitoring
 ```
