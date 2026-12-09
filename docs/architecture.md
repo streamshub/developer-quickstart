@@ -83,15 +83,15 @@ Use the `update-version.sh` script to manage operator versions:
 ./update-version.sh --list strimzi
 
 # Preview changes without modifying files
-./update-version.sh --dry-run strimzi 0.52.0
+./update-version.sh --dry-run strimzi 1.4.0
 
 # Check if a specific release exists
 ./update-version.sh --check apicurio-registry 3.2.0
 
 # Apply the update
-./update-version.sh strimzi 0.52.0
+./update-version.sh strimzi 1.4.0
 ```
 
-Supported components: `strimzi`, `apicurio-registry`, `streamshub-console`, `prometheus-operator`
+Supported components: `strimzi`, `apicurio-registry`, `streamshub-console`, `prometheus-operator`, `strimzi-mcp`, `kroxylicious`.
 
-The script updates the remote resource URLs in the relevant `kustomization.yaml` files to point to the new version's release artifacts.
+The script updates the remote resource URLs in the relevant `kustomization.yaml` files to point to the new version's release artifacts. For Kroxylicious, pass `X.Y.Z` without the `v` shown in GitHub tags. The script updates both the release tag and the operator install filename. `--check` verifies that the release exists. Render `overlays/kroxylicious/base/` and `overlays/kroxylicious/stack/` to validate the new pin.

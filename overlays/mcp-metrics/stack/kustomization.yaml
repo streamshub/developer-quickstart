@@ -14,5 +14,5 @@ patches:
       group: apps
       version: v1
       kind: Deployment
-      name: streamshub-strimzi-mcp
+      name: streamshub-mcp-strimzi
     path: mcp-prometheus-patch.yaml

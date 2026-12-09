@@ -16,6 +16,7 @@ spec:
     matchLabels:
       app: strimzi
   serviceMonitorSelector: {}
+  serviceMonitorNamespaceSelector: {}
   additionalScrapeConfigs:
     name: kubernetes-scrape-configs
     key: prometheus-additional.yaml

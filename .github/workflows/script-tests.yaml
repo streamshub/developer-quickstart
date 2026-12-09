@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - '.github/scripts/**'
+      - '.github/workflows/script-tests.yaml'
+      - 'update-version.sh'
   push:
     branches:
       - main
     paths:
       - '.github/scripts/**'
+      - '.github/workflows/script-tests.yaml'
+      - 'update-version.sh'
 
 jobs:
   unit-tests:
@@ -16,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Test version updater
+        run: bash .github/scripts/tests/update-version-test.sh
 
       - name: Set up JBang
         uses: jbangdev/setup-jbang@2b1b465a7b75f4222b81426f23a01e013aa7b95c # v0.1.1

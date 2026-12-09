@@ -1,8 +1,8 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: streamshub-strimzi-mcp
-  namespace: streamshub-mcp
+  name: streamshub-mcp-strimzi
+  namespace: strimzi-mcp
 spec:
   template:
     spec:

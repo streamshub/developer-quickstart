@@ -6,7 +6,9 @@ metadata:
   name: streamshub-console-operator
   namespace: streamshub-console
 spec:
-  selector: {}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: streamshub-console-operator
   endpoints:
     - scheme: http
       targetPort: 8080

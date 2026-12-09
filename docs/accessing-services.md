@@ -62,13 +62,13 @@ From within the cluster, you can use the Kafka CLI tools:
 
 ```shell
 # Start a producer
-kubectl run kafka-producer -it --rm --image=quay.io/strimzi/kafka:0.51.0-kafka-4.2.0 \
+kubectl run kafka-producer -it --rm --image=quay.io/strimzi/kafka:1.3.1-kafka-4.3.2 \
   --restart=Never -- bin/kafka-console-producer.sh \
   --bootstrap-server dev-cluster-kafka-bootstrap.kafka.svc.cluster.local:9092 \
   --topic test
 
 # Start a consumer (in a separate terminal)
-kubectl run kafka-consumer -it --rm --image=quay.io/strimzi/kafka:0.51.0-kafka-4.2.0 \
+kubectl run kafka-consumer -it --rm --image=quay.io/strimzi/kafka:1.3.1-kafka-4.3.2 \
   --restart=Never -- bin/kafka-console-consumer.sh \
   --bootstrap-server dev-cluster-kafka-bootstrap.kafka.svc.cluster.local:9092 \
   --topic test --from-beginning

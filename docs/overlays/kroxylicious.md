@@ -115,7 +115,7 @@ Run a throwaway Kafka client pod inside the cluster and talk to the virtual clus
 instead of the real Kafka cluster directly:
 
 ```shell
-kubectl run kafka-client --restart=Never --image=quay.io/strimzi/kafka:1.1.0-kafka-4.3.0 -n kroxylicious \
+kubectl run kafka-client --restart=Never --image=quay.io/strimzi/kafka:1.3.1-kafka-4.3.2 -n kroxylicious \
   --command -- sleep 600
 kubectl wait --for=condition=Ready pod/kafka-client -n kroxylicious --timeout=90s
 

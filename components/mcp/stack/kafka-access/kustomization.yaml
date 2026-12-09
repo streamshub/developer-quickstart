@@ -4,8 +4,17 @@ kind: Kustomization
 namespace: kafka
 
 resources:
-  - https://raw.githubusercontent.com/streamshub/streamshub-mcp/v0.2.0/install/strimzi-mcp/optional/role-sensitive.yaml
-  - https://raw.githubusercontent.com/streamshub/streamshub-mcp/v0.2.0/install/strimzi-mcp/optional/rolebinding-sensitive.yaml
+  - https://raw.githubusercontent.com/strimzi/mcp/v0.3.0/install/strimzi-mcp/optional/role-sensitive.yaml
+  - https://raw.githubusercontent.com/strimzi/mcp/v0.3.0/install/strimzi-mcp/optional/rolebinding-sensitive.yaml
+
+patches:
+  - target:
+      kind: RoleBinding
+      name: streamshub-mcp-strimzi-sensitive
+    patch: |-
+      - op: replace
+        path: /subjects/0/namespace
+        value: strimzi-mcp
 
 labels:
   - pairs:
