@@ -9,7 +9,7 @@
 #   ./update-version.sh --check <component> <new-version>
 #
 # Examples:
-#   ./update-version.sh strimzi 0.51.0
+#   ./update-version.sh strimzi 1.4.0
 #   ./update-version.sh apicurio-registry 3.1.8
 #   ./update-version.sh streamshub-console 0.12.0
 #
@@ -75,6 +75,7 @@ setup_streamshub_console() {
 setup_prometheus_operator() {
     COMPONENT_LABEL="Prometheus Operator"
     GITHUB_REPO="prometheus-operator/prometheus-operator"
+    GITHUB_TAG_PREFIX="v"
     VERSION_REGEX='releases/download/v\K[0-9]+\.[0-9]+\.[0-9]+'
     COMPONENT_FILES=(
         "${SCRIPT_DIR}/components/metrics/base/prometheus-operator/kustomization.yaml"
@@ -131,9 +132,9 @@ Options:
 Examples:
   $(basename "$0") --list strimzi              # List latest 20 Strimzi versions
   $(basename "$0") --list all strimzi          # List all Strimzi versions
-  $(basename "$0") --check strimzi 0.51.0      # Verify release exists
-  $(basename "$0") --dry-run strimzi 0.51.0    # Preview changes
-  $(basename "$0") strimzi 0.51.0              # Update Strimzi to version
+  $(basename "$0") --check strimzi 1.4.0       # Verify release exists
+  $(basename "$0") --dry-run strimzi 1.4.0     # Preview changes
+  $(basename "$0") strimzi 1.4.0               # Update Strimzi to version
   $(basename "$0") apicurio-registry 3.1.8     # Update Apicurio Registry
   $(basename "$0") streamshub-console 0.12.0   # Update StreamsHub Console
   $(basename "$0") prometheus-operator 0.90.0  # Update Prometheus Operator

@@ -44,7 +44,7 @@ On top of the components provided by the core overlay, the MCP overlay adds:
 
 | Component              | Namespace        | Description                                              |
 |------------------------|------------------|----------------------------------------------------------|
-| Strimzi MCP server     | `mcp`            | MCP server for AI-assisted Kafka cluster management      |
+| Strimzi MCP server     | `strimzi-mcp`    | MCP server for AI-assisted Kafka cluster management      |
 | Sensitive Role         | `kafka`          | Grants access to TLS certificates and pod metrics        |
 
 The MCP server provides read-only tools for inspecting and troubleshooting Strimzi-managed Kafka clusters via the [Model Context Protocol](https://modelcontextprotocol.io/).
@@ -56,16 +56,11 @@ This includes the resources for the [core](core.md) stack plus the MCP server li
 
 ## Accessing the MCP Server
 
-Find the Strimzi MCP deployment:
+The MCP server runs as the `streamshub-mcp-strimzi` deployment (the name comes from the upstream Strimzi MCP manifests) in the `strimzi-mcp` namespace.
+Port-forward to it:
 
 ```shell
-kubectl get deployments -n mcp
-```
-
-Set `MCP_DEPLOYMENT` to the name shown in the output, then port-forward:
-
-```shell
-kubectl port-forward -n mcp "deployment/$MCP_DEPLOYMENT" 8085:8080
+kubectl port-forward -n strimzi-mcp deployment/streamshub-mcp-strimzi 8085:8080
 ```
 
 The MCP endpoint is available at `http://localhost:8085/mcp`.
@@ -75,13 +70,13 @@ The MCP endpoint is available at `http://localhost:8085/mcp`.
 Confirm the MCP server is running:
 
 ```shell
-kubectl get deployment -n mcp "$MCP_DEPLOYMENT"
+kubectl get deployment -n strimzi-mcp streamshub-mcp-strimzi
 ```
 
 The deployment should show `1/1` ready replicas. Check the health endpoint:
 
 ```shell
-kubectl port-forward -n mcp "deployment/$MCP_DEPLOYMENT" 9000:9000 &
+kubectl port-forward -n strimzi-mcp deployment/streamshub-mcp-strimzi 9000:9000 &
 curl -s http://localhost:9000/q/health/ready
 ```
 
@@ -93,10 +88,10 @@ If the MCP server deployment is not becoming ready:
 
 ```shell
 # Check pod status
-kubectl get pods -n mcp
+kubectl get pods -n strimzi-mcp
 
 # Check logs
-kubectl logs -n mcp "deployment/$MCP_DEPLOYMENT"
+kubectl logs -n strimzi-mcp deployment/streamshub-mcp-strimzi
 
 # Verify Strimzi CRDs are installed
 kubectl get crd kafkas.kafka.strimzi.io

@@ -9,7 +9,7 @@ metadata:
 spec:
   namespaceSelector:
     matchNames:
-      - mcp
+      - strimzi-mcp
   selector:
     matchLabels:
       app.kubernetes.io/name: streamshub-mcp-strimzi

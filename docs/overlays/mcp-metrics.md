@@ -50,7 +50,7 @@ On top of the components provided by the core overlay, the MCP + Metrics overlay
 | Prometheus instance    | `monitoring`     | Collects and stores metrics (400Mi memory, 1 replica)    |
 | PodMonitors            | `monitoring`     | Scrape targets for Kafka brokers and Strimzi operators   |
 | ServiceMonitor         | `monitoring`     | Scrape target for StreamsHub Console operator            |
-| Strimzi MCP server     | `mcp`            | MCP server configured with Prometheus metrics provider   |
+| Strimzi MCP server     | `strimzi-mcp`    | MCP server configured with Prometheus metrics provider   |
 | MCP PodMonitor         | `monitoring`     | Scrape target for MCP server metrics                     |
 | Sensitive Role         | `kafka`          | Grants access to TLS certificates and pod metrics        |
 
@@ -84,7 +84,7 @@ Open [http://localhost:9090](http://localhost:9090) and navigate to **Status > T
 Confirm all components are running:
 
 ```shell
-kubectl get deployments -n mcp
+kubectl get deployments -n strimzi-mcp
 kubectl get prometheus -n monitoring
 kubectl get podmonitor -n monitoring
 ```

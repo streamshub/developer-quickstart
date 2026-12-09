@@ -91,6 +91,9 @@ main() {
     # Determine which optional features are included in this overlay
     local has_metrics=false
     local has_mcp=false
+    # Name set by the upstream Strimzi MCP manifests; also hardcoded in
+    # overlays/mcp-metrics/stack/ (kustomization.yaml, mcp-prometheus-patch.yaml,
+    # mcp-podmonitor.yaml) and docs/overlays/mcp.md.
     local mcp_deployment="streamshub-mcp-strimzi"
     case "${OVERLAY}" in
         metrics)     has_metrics=true ;;
@@ -226,7 +229,7 @@ main() {
 
         if [ "$has_mcp" = true ]; then
             info "  Waiting for Strimzi MCP server..."
-            if kubectl wait --for=condition=Available "deployment/${mcp_deployment}" -n mcp \
+            if kubectl wait --for=condition=Available "deployment/${mcp_deployment}" -n strimzi-mcp \
                     --timeout="${TIMEOUT}" 2>/dev/null; then
                 info "  Strimzi MCP server is ready"
             else
@@ -261,7 +264,7 @@ main() {
         echo "  - Kafka metrics (PodMonitors) (namespace: monitoring)"
     fi
     if [ "$has_mcp" = true ]; then
-        echo "  - Strimzi MCP server"
+        echo "  - Strimzi MCP server          (namespace: strimzi-mcp)"
     fi
     echo ""
 
@@ -272,7 +275,7 @@ main() {
         if [ "$has_mcp" = true ]; then
             echo ""
             echo "Access the MCP server:"
-            echo "  kubectl port-forward -n mcp deployment/${mcp_deployment} 8085:8080"
+            echo "  kubectl port-forward -n strimzi-mcp deployment/${mcp_deployment} 8085:8080"
             echo "  MCP endpoint: http://localhost:8085/mcp"
         fi
         echo ""
@@ -285,7 +288,7 @@ main() {
             echo "  kubectl get prometheus -n monitoring"
         fi
         if [ "$has_mcp" = true ]; then
-            echo "  kubectl get deployment -n mcp ${mcp_deployment}"
+            echo "  kubectl get deployment -n strimzi-mcp ${mcp_deployment}"
         fi
         echo ""
         echo "Some resources may still be starting up. Re-check after a few minutes."
@@ -303,7 +306,7 @@ main() {
             echo "  kubectl get podmonitor -n monitoring"
         fi
         if [ "$has_mcp" = true ]; then
-            echo "  kubectl get deployment -n mcp ${mcp_deployment}"
+            echo "  kubectl get deployment -n strimzi-mcp ${mcp_deployment}"
         fi
         echo ""
         echo "Note: It may take several minutes for all resources to become ready."

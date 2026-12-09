@@ -83,13 +83,13 @@ Use the `update-version.sh` script to manage operator versions:
 ./update-version.sh --list strimzi
 
 # Preview changes without modifying files
-./update-version.sh --dry-run strimzi 0.52.0
+./update-version.sh --dry-run strimzi 1.4.0
 
 # Check if a specific release exists
 ./update-version.sh --check apicurio-registry 3.2.0
 
 # Apply the update
-./update-version.sh strimzi 0.52.0
+./update-version.sh strimzi 1.4.0
 ```
 
 Supported components: `strimzi`, `apicurio-registry`, `streamshub-console`, `prometheus-operator`, `strimzi-mcp`, `kroxylicious`.

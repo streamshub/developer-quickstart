@@ -75,6 +75,14 @@ jobs:
           kubectl kustomize overlays/${{ matrix.overlay }}/${{ matrix.layer }}/ \
             | grep -q 'app.kubernetes.io/part-of: streamshub-developer-quickstart'
 
+      # Kustomize silently skips patches whose target matches nothing, so fail
+      # if the upstream MCP deployment is renamed and the Prometheus patch is lost.
+      - name: Verify MCP Prometheus patch applied
+        if: matrix.overlay == 'mcp-metrics' && matrix.layer == 'stack'
+        run: |
+          kubectl kustomize overlays/mcp-metrics/stack/ \
+            | grep -q 'name: MCP_METRICS_PROVIDER'
+
   verify-resource-limits:
     name: Verify resource limits (${{ matrix.overlay }})
     needs: [discover-overlays]
