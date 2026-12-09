@@ -48,8 +48,8 @@ On top of the components provided by the core overlay, the MCP + Metrics overlay
 |------------------------|------------------|----------------------------------------------------------|
 | Prometheus Operator    | `monitoring`     | Manages Prometheus instances and monitors                |
 | Prometheus instance    | `monitoring`     | Collects and stores metrics (400Mi memory, 1 replica)    |
-| PodMonitors            | `monitoring`     | Scrape targets for Kafka brokers and Strimzi operators   |
-| ServiceMonitor         | `monitoring`     | Scrape target for StreamsHub Console operator            |
+| PodMonitors            | `monitoring`     | Scrape targets for Kafka, Strimzi operators, Registry    |
+| ServiceMonitor         | `streamshub-console` | Scrape target for StreamsHub Console operator            |
 | Strimzi MCP server     | `strimzi-mcp`    | MCP server configured with Prometheus metrics provider   |
 | MCP PodMonitor         | `monitoring`     | Scrape target for MCP server metrics                     |
 | Sensitive Role         | `kafka`          | Grants access to TLS certificates and pod metrics        |

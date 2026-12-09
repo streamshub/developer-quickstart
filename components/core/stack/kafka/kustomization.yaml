@@ -28,7 +28,7 @@ patches:
   - target:
       kind: KafkaNodePool
     patch: |-
-      apiVersion: kafka.strimzi.io/v1beta2
+      apiVersion: kafka.strimzi.io/v1
       kind: KafkaNodePool
       metadata:
         name: dual-role
@@ -43,7 +43,7 @@ patches:
   - target:
       kind: Kafka
     patch: |-
-      apiVersion: kafka.strimzi.io/v1beta2
+      apiVersion: kafka.strimzi.io/v1
       kind: Kafka
       metadata:
         name: dev-cluster

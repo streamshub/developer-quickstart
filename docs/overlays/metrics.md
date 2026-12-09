@@ -45,8 +45,8 @@ On top of the components provided by the core overlay, the metrics overlay adds:
 |---------------------|--------------|--------------------------------------------------------|
 | Prometheus Operator | `monitoring` | Manages Prometheus instances and monitors              |
 | Prometheus instance | `monitoring` | Collects and stores metrics (400Mi memory, 1 replica)  |
-| PodMonitors         | `monitoring` | Scrape targets for Kafka brokers and Strimzi operators |
-| ServiceMonitor      | `monitoring` | Scrape target for StreamsHub Console operator          |
+| PodMonitors         | `monitoring` | Scrape targets for Kafka, Strimzi operators, Registry  |
+| ServiceMonitor      | `streamshub-console` | Scrape target for StreamsHub Console operator          |
 
 The overlay also patches existing resources:
 
@@ -74,6 +74,7 @@ Additional scrape targets:
 
 - Strimzi Cluster Operator — scraped via `cluster-operator-metrics` PodMonitor
 - Strimzi Entity Operator — scraped via `entity-operator-metrics` PodMonitor
+- Apicurio Registry — scraped via `apicurio-registry-metrics` PodMonitor
 - Console Operator — scraped via `streamshub-console-operator` ServiceMonitor
 - Kubernetes cAdvisor — container-level resource metrics
 - Kubernetes Kubelet — node-level metrics
